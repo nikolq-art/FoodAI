@@ -1,0 +1,141 @@
+
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FoodAI - Asystent kulinarny</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <header>
+        <div class="header-content">
+            <h1>FoodAI</h1>
+            <p>Pomysły na dania z tego, co masz w lodówce.</p>
+        </div>
+    </header>
+
+    <main>
+        <section class="input-section">
+            <h2>Co dziś gotujemy?</h2>
+            <p class="description">Dodaj składniki, które masz pod ręką.</p>
+
+            <form method="POST" class="add-form">
+                <input type="hidden" name="action" value="add">
+                <input type="text" name="ingredient" placeholder="Wpisz składnik..." required>
+                <button type="submit">+ Dodaj</button>
+            </form>
+
+            <h3>Twoje składniki</h3>
+
+            <div class="ingredients">
+                {% for item in ingredients %}
+                <form method="POST" class="ingredient-form">
+                    <input type="hidden" name="action" value="remove">
+                    <input type="hidden" name="ingredient" value="{{ item }}">
+                    <span>{{ item }}</span>
+                    <button type="submit" title="Usuń">×</button>
+                </form>
+                {% else %}
+                <p class="empty">Nie dodano jeszcze żadnych składników.</p>
+                {% endfor %}
+            </div>
+
+            <div class="main-buttons">
+                <form method="POST">
+                    <input type="hidden" name="action" value="generate">
+                    <button type="submit" class="generate"> Generuj przepisy</button>
+                </form>
+
+                <form method="POST">
+                    <input type="hidden" name="action" value="clear">
+                    <button type="submit" class="clear">Wyczyść</button>
+                </form>
+            </div>
+
+        </section>
+
+        {% with messages = get_flashed_messages() %}
+            {% if messages %}
+                <div class="message">
+                    {% for message in messages %}
+                        <p>{{ message }}</p>
+                    {% endfor %}
+                </div>
+            {% endif %}
+        {% endwith %}
+
+        {% if recipes %}
+        <section class="recipes-section">
+            <h2>🍽️ Pomysły na dania</h2>
+
+            <div class="recipe-list">
+                {% for recipe in recipes %}
+                <article class="recipe">
+                    <div class="recipe-heading">
+                        <h3>{{ recipe.name }}</h3>
+                        <span class="time">⏱ {{ recipe.time }}</span>
+                    </div>
+
+                    <h4>Składniki</h4>
+                    <p>{{ recipe.ingredients | join(", ") }}</p>
+
+                    {% if recipe.optional %}
+                    <h4>Możesz również dodać</h4>
+                    <p>{{ recipe.optional | join(", ") }}</p>
+                    {% endif %}
+
+                    <details>
+                        <summary>Sposób przygotowania</summary>
+                        <ol>
+                            {% for step in recipe.instructions %}
+                            <li>{{ step }}</li>
+                            {% endfor %}
+                        </ol>
+                    </details>
+
+                    <form method="POST">
+                        <input type="hidden" name="action" value="save">
+                        <input type="hidden" name="name" value="{{ recipe.name }}">
+                        <input type="hidden" name="ingredients" value="{{ recipe.ingredients | join('|||') }}">
+                        <input type="hidden" name="optional" value="{{ recipe.optional | join('|||') }}">
+                        <input type="hidden" name="time" value="{{ recipe.time }}">
+                        <input type="hidden" name="instructions" value="{{ recipe.instructions | join('|||') }}">
+                        <button type="submit" class="save">♡ Zapisz przepis</button>
+                    </form>
+                </article>
+                {% endfor %}
+            </div>
+        </section>
+        {% endif %}
+
+        {% if saved %}
+        <section class="saved-section">
+            <h2>♡ Ulubione przepisy</h2>
+            <p class="description">Twoja zapisana książka kucharska.</p>
+
+            {% for recipe in saved %}
+            <div class="saved-recipe">
+                <div>
+                    <h3>{{ recipe.name }}</h3>
+                    <p>{{ recipe.ingredients | join(", ") }}</p>
+                </div>
+
+                <form method="POST">
+                    <input type="hidden" name="action" value="unsave">
+                    <input type="hidden" name="name" value="{{ recipe.name }}">
+                    <button type="submit" class="delete">Usuń</button>
+                </form>
+            </div>
+            {% endfor %}
+        </section>
+        {% endif %}
+    </main>
+
+    <footer>
+        <p>Nikola Rabenda</p>
+    </footer>
+
+</body>
+</html>

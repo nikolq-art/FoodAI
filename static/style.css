@@ -1,0 +1,296 @@
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background-color: #f7f6f0;
+    color: #303b32;
+}
+
+header {
+    background-color: #294b3a;
+    color: white;
+    padding: 35px 20px;
+}
+
+.header-content {
+    max-width: 900px;
+    margin: auto;
+}
+
+header h1 {
+    font-size: 32px;
+    margin: 0 0 8px;
+}
+
+header p {
+    margin: 0;
+    color: #dce8dd;
+}
+
+main {
+    max-width: 900px;
+    width: 90%;
+    margin: 35px auto;
+}
+
+section {
+    background-color: white;
+    padding: 28px;
+    border-radius: 12px;
+    margin-bottom: 25px;
+    border: 1px solid #e8e9df;
+}
+
+h2 {
+    margin-top: 0;
+    color: #294b3a;
+    font-size: 23px;
+}
+
+h3 {
+    color: #355b45;
+}
+
+.description {
+    color: #777e75;
+    margin-top: -8px;
+    margin-bottom: 22px;
+}
+
+.add-form {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 25px;
+}
+
+input[type="text"] {
+    flex: 1;
+    min-width: 0;
+    padding: 12px 14px;
+    border: 1px solid #d9ded5;
+    border-radius: 7px;
+    font-size: 15px;
+}
+
+input[type="text"]:focus {
+    outline: none;
+    border-color: #62866b;
+}
+
+button {
+    border: none;
+    border-radius: 7px;
+    padding: 11px 17px;
+    background-color: #52775b;
+    color: white;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: #3d6247;
+}
+
+.ingredients {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 9px;
+    margin: 15px 0 25px;
+}
+
+.ingredient-form {
+    display: flex;
+    align-items: center;
+    background-color: #edf3eb;
+    border-radius: 20px;
+    padding: 5px 7px 5px 13px;
+    color: #355b45;
+}
+
+.ingredient-form button {
+    background: none;
+    color: #718574;
+    padding: 2px 6px;
+    font-size: 18px;
+}
+
+.ingredient-form button:hover {
+    color: #b94c4c;
+    background: none;
+}
+
+.empty {
+    color: #92978f;
+    font-size: 14px;
+}
+
+.main-buttons {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.main-buttons form {
+    margin: 0;
+}
+
+.generate {
+    background-color: #294b3a;
+    padding: 13px 20px;
+}
+
+.clear {
+    background-color: #e9ece7;
+    color: #515a50;
+}
+
+.clear:hover {
+    background-color: #dce2d9;
+}
+
+.model-info {
+    color: #999e96;
+    font-size: 12px;
+    margin-top: 20px;
+    margin-bottom: 0;
+}
+
+.message {
+    background-color: #fff3d9;
+    color: #765a24;
+    border: 1px solid #f0dfb8;
+    border-radius: 8px;
+    padding: 10px 15px;
+    margin-bottom: 20px;
+}
+
+.recipe-list {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+}
+
+.recipe {
+    background-color: #fafbf8;
+    border: 1px solid #e5e9e1;
+    border-radius: 10px;
+    padding: 20px;
+}
+
+.recipe-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 10px;
+}
+
+.recipe-heading h3 {
+    margin-top: 0;
+    font-size: 18px;
+}
+
+.time {
+    color: #778477;
+    font-size: 12px;
+    white-space: nowrap;
+    background-color: #edf3eb;
+    padding: 6px 9px;
+    border-radius: 15px;
+}
+
+.recipe h4 {
+    color: #52775b;
+    margin-bottom: 5px;
+    font-size: 14px;
+}
+
+.recipe p {
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+details {
+    border-top: 1px solid #e5e9e1;
+    padding-top: 12px;
+    margin-top: 15px;
+    font-size: 14px;
+}
+
+summary {
+    color: #355b45;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.recipe li {
+    margin-bottom: 8px;
+    line-height: 1.5;
+}
+
+.save {
+    margin-top: 12px;
+    background-color: #e8efe6;
+    color: #355b45;
+}
+
+.save:hover {
+    background-color: #d9e7d6;
+}
+
+.saved-recipe {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    padding: 12px 0;
+    border-bottom: 1px solid #e8e9df;
+}
+
+.saved-recipe h3 {
+    margin: 0 0 5px;
+}
+
+.saved-recipe p {
+    margin: 0;
+    color: #777e75;
+    font-size: 14px;
+}
+
+.delete {
+    background-color: #f4e8e5;
+    color: #a34e43;
+}
+
+.delete:hover {
+    background-color: #ecd6d1;
+}
+
+footer {
+    text-align: center;
+    color: #858b81;
+    padding: 15px;
+    font-size: 13px;
+}
+
+@media (max-width: 650px) {
+    .recipe-list {
+        grid-template-columns: 1fr;
+    }
+
+    .add-form {
+        flex-direction: column;
+    }
+
+    .add-form input {
+        width: auto;
+    }
+
+    .recipe-heading {
+        flex-direction: column;
+    }
+}
